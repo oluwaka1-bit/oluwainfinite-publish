@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://oluwainfinite.dev/</loc></url>
+  <url><loc>https://oluwainfinite.dev/about/</loc></url>
+  <url><loc>https://oluwainfinite.dev/resume/</loc></url>
+  <url><loc>https://oluwainfinite.dev/research/</loc></url>
+  <url><loc>https://oluwainfinite.dev/projects/</loc></url>
+  <url><loc>https://oluwainfinite.dev/posts/</loc></url>
+  <url><loc>https://oluwainfinite.dev/projects/homelab-sentinel/</loc></url>
+  <url><loc>https://oluwainfinite.dev/projects/local-rag-mcp/</loc></url>
+  <url><loc>https://oluwainfinite.dev/projects/private-ai-wiki/</loc></url>
+  <url><loc>https://oluwainfinite.dev/projects/brain/</loc></url>
+  <url><loc>https://oluwainfinite.dev/projects/proxmox-homelab/</loc></url>
+  <url><loc>https://oluwainfinite.dev/projects/agent-command-center/</loc></url>
+  <url><loc>https://oluwainfinite.dev/posts/pqc-fearmongering/</loc></url>
+  <url><loc>https://oluwainfinite.dev/posts/open-weight-models/</loc></url>
+  <url><loc>https://oluwainfinite.dev/posts/agent-harness/</loc></url>
+  <url><loc>https://oluwainfinite.dev/posts/github-supply-chain/</loc></url>
+  <url><loc>https://oluwainfinite.dev/posts/isolation-webhooks-mcp/</loc></url>
+</urlset>
