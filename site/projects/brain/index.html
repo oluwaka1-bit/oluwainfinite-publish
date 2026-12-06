@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Brain: Shared Memory for AI Agents | Kayode Akinrinade</title><meta name="description" content="Self-hosted shared memory and context retrieval for AI coding sessions."><link rel="icon" href="/oluwainfinite-publish/img/icons/icon-badge.webp" type="image/webp"><link rel="canonical" href="https://oluwainfinite.dev/projects/brain/"><meta property="og:type" content="website"><meta property="og:site_name" content="oluwainfinite.dev"><meta property="og:title" content="Brain: Shared Memory for AI Agents | Kayode Akinrinade"><meta property="og:description" content="Self-hosted shared memory and context retrieval for AI coding sessions."><meta property="og:url" content="https://oluwainfinite.dev/projects/brain/"><meta property="og:image" content="https://oluwainfinite.dev/img/social-profile.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Kayode Akinrinade, cybersecurity engineering and AI research, with conceptual pixel art."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Brain: Shared Memory for AI Agents | Kayode Akinrinade"><meta name="twitter:description" content="Self-hosted shared memory and context retrieval for AI coding sessions."><meta name="twitter:image" content="https://oluwainfinite.dev/img/social-profile.png"><meta name="twitter:image:alt" content="Kayode Akinrinade, cybersecurity engineering and AI research."><link rel="stylesheet" href="/oluwainfinite-publish/_astro/Base.C9e4QJHY.css"><link rel="stylesheet" href="/oluwainfinite-publish/_astro/projects.7qog0p44.css"><meta name="robots" content="noindex, nofollow"></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="site-header__inner"><a class="site-name" href="/oluwainfinite-publish/">oluwainfinite.dev</a><nav aria-label="Primary"><ul class="nav-list"><li><a href="/oluwainfinite-publish/projects/" aria-current="true">Projects</a></li><li><a href="/oluwainfinite-publish/posts/">Writing</a></li><li><a href="/oluwainfinite-publish/resume/">Resume</a></li><li><a href="/oluwainfinite-publish/research/">Research</a></li><li><a href="/oluwainfinite-publish/about/">About</a></li><li><a href="https://www.linkedin.com/in/oakinrinade/" rel="me noopener">LinkedIn</a></li></ul></nav></div></header><div id="main" tabindex="-1"><main class="wrap"><article class="proj-page"><header class="proj-head"><img class="proj-icon proj-icon-lg" src="/oluwainfinite-publish/img/icons/icon-brain.webp" width="96" height="96" alt=""><div><h1>Brain: Shared Memory for AI Agents</h1><p class="proj-lead">Self-hosted shared memory and context retrieval for AI coding sessions.</p></div></header><figure class="proj-figure"><img class="proj-diagram" src="/oluwainfinite-publish/img/diagrams/brain.svg" width="800" height="390" loading="lazy" alt="Flow diagram: AI agents (Claude Code + Codex) to MCP memory (shared retrieval, FTS5/BM25 + vectors with RRF) to a markdown vault (linked project notes) to human review (browse and file)."><figcaption>Conceptual architecture. See the verification and limitations sections for the scope of the recorded evidence.</figcaption></figure><div class="proj-body"><p><strong>Status:</strong> Documented shared-memory implementation with historical regression evidence; storage and workflow migration in progress.</p>
+<h2 id="problem-and-objective">Problem and objective</h2>
+<p>Coding agents can lose project context between sessions, and parallel sessions can act on conflicting information. I wanted a shared knowledge base that preserves decisions and handoffs without granting agents unrestricted write access.</p>
+<h2 id="what-i-built">What I built</h2>
+<ul>
+<li>A Git-tracked vault of linked Markdown notes covering decisions, project state and handoffs.</li>
+<li>Hybrid retrieval using exact entity matching, SQLite FTS5/BM25 and local vector embeddings, with reciprocal rank fusion.</li>
+<li>MCP tools for search, note lookup, structured handoffs and inbox capture.</li>
+<li>Session lifecycle hooks and per-file leases to help coordinate concurrent work.</li>
+</ul>
+<h2 id="security-controls-and-trust-boundaries">Security controls and trust boundaries</h2>
+<p>Agent writes are restricted, with human review for durable changes. Secret redaction and Git checks provide additional safeguards. Retrieval supports a controlled fallback when vector search is unavailable.</p>
+<p>File leases help prevent conflicting writes in supported workflows. Their effectiveness is limited to the tested scope.</p>
+<h2 id="verification-and-results">Verification and results</h2>
+<table>
+<thead>
+<tr>
+<th>Evidence</th>
+<th>Recorded result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>October 2026 per-file lease checkpoint</td>
+<td>217 tests passed at that recorded development stage.</td>
+</tr>
+<tr>
+<td>Embedding-version validation</td>
+<td>Documented mismatch handling disables incompatible vector search rather than silently combining embeddings.</td>
+</tr>
+<tr>
+<td>Session workflow</td>
+<td>Structured handoffs and scoped leases address previously recorded context and concurrent-edit failures.</td>
+</tr>
+</tbody>
+</table>
+<p>The historical test count is not a claim about the current suite. Retrieval accuracy and productivity gains have not been quantified here.</p>
+<h2 id="limitations-and-next-steps">Limitations and next steps</h2>
+<p>Continue validating changes to retrieval, storage and coordination; measure retrieval quality against representative tasks and expand regression coverage.</p>
+<h2 id="engineering-relevance">Engineering relevance</h2>
+<p>Context engineering, secure agent memory, concurrency controls, reproducible recovery and least privilege.</p>
+<p>Related writing: <a href="/oluwainfinite-publish/posts/agent-harness/">How I Keep Parallel Agents From Colliding</a> and <a href="/oluwainfinite-publish/posts/open-weight-models/">Why I Run Open-Weight Models Locally</a>.</p>
+<p>Stack: Python, MCP, SQLite FTS5, sqlite-vec, Ollama, Obsidian, Git, Claude Code, Codex.</p>
+</div><p class="proj-back"><a href="/oluwainfinite-publish/projects/">Back to projects</a> <span aria-hidden="true">|</span> <a href="/oluwainfinite-publish/resume/">Professional profile</a></p></article></main></div><footer class="site-footer"><div class="site-footer__inner"><span>&copy; 2026 Oluwakayode Akinrinade</span><a href="https://github.com/oluwaka1-bit" rel="me noopener">GitHub</a></div></footer></body></html>

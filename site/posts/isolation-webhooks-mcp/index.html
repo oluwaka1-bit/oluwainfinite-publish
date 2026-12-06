@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Closing the Paths In: Isolation, Webhooks, and MCP | Kayode Akinrinade</title><meta name="description" content="How I separate AI tool access, network exposure and execution authority."><link rel="icon" href="/oluwainfinite-publish/img/icons/icon-badge.webp" type="image/webp"><link rel="canonical" href="https://oluwainfinite.dev/posts/isolation-webhooks-mcp/"><meta property="og:type" content="article"><meta property="og:site_name" content="oluwainfinite.dev"><meta property="og:title" content="Closing the Paths In: Isolation, Webhooks, and MCP | Kayode Akinrinade"><meta property="og:description" content="How I separate AI tool access, network exposure and execution authority."><meta property="og:url" content="https://oluwainfinite.dev/posts/isolation-webhooks-mcp/"><meta property="og:image" content="https://oluwainfinite.dev/img/social-profile.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Kayode Akinrinade, cybersecurity engineering and AI research, with conceptual pixel art."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Closing the Paths In: Isolation, Webhooks, and MCP | Kayode Akinrinade"><meta name="twitter:description" content="How I separate AI tool access, network exposure and execution authority."><meta name="twitter:image" content="https://oluwainfinite.dev/img/social-profile.png"><meta name="twitter:image:alt" content="Kayode Akinrinade, cybersecurity engineering and AI research."><link rel="stylesheet" href="/oluwainfinite-publish/_astro/Base.C9e4QJHY.css"><link rel="stylesheet" href="/oluwainfinite-publish/_astro/posts.WSFv30VV.css"><meta name="robots" content="noindex, nofollow"></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="site-header__inner"><a class="site-name" href="/oluwainfinite-publish/">oluwainfinite.dev</a><nav aria-label="Primary"><ul class="nav-list"><li><a href="/oluwainfinite-publish/projects/">Projects</a></li><li><a href="/oluwainfinite-publish/posts/" aria-current="true">Writing</a></li><li><a href="/oluwainfinite-publish/resume/">Resume</a></li><li><a href="/oluwainfinite-publish/research/">Research</a></li><li><a href="/oluwainfinite-publish/about/">About</a></li><li><a href="https://www.linkedin.com/in/oakinrinade/" rel="me noopener">LinkedIn</a></li></ul></nav></div></header><div id="main" tabindex="-1"><main class="wrap"><article class="post"><figure class="cover cover--full" data-cover="isolation-webhooks-mcp"><picture><source type="image/avif" srcset="/oluwainfinite-publish/img/covers/cover-isolation-webhooks-mcp-800.avif 800w, /oluwainfinite-publish/img/covers/cover-isolation-webhooks-mcp-1600.avif 1600w" sizes="(min-width: 1000px) 1000px, 100vw"><source type="image/webp" srcset="/oluwainfinite-publish/img/covers/cover-isolation-webhooks-mcp-800.webp 800w, /oluwainfinite-publish/img/covers/cover-isolation-webhooks-mcp-1600.webp 1600w" sizes="(min-width: 1000px) 1000px, 100vw"><img src="/oluwainfinite-publish/img/covers/cover-isolation-webhooks-mcp-1600.webp" width="1600" height="905" alt="Cover art for Closing the Paths In: Isolation, Webhooks, and MCP" decoding="async"></picture></figure><h1>Closing the Paths In: Isolation, Webhooks, and MCP</h1><p class="post-meta"><time datetime="2026-11-19T00:00:00.000Z">November 19, 2026</time></p><ul class="tags" aria-label="Tags"><li>AISecurity</li><li>MCP</li><li>ZeroTrust</li><li>Homelab</li><li>Cybersecurity</li></ul><div class="prose"><p>Every connected AI tool introduces a trust boundary. I treat network reachability, credentials, and permission to execute actions as separate decisions. A model should receive only the data and capabilities required for its task.</p>
+<h2 id="isolation-and-scoped-access">Isolation and scoped access</h2>
+<p>My approach is to keep private services behind restricted access policies, authenticate clients and avoid unnecessary network exposure. The exact deployment topology is intentionally omitted. A private network is one layer of defense, not a replacement for application authorization.</p>
+<h2 id="webhooks-and-replay-protection">Webhooks and replay protection</h2>
+<p>A webhook receiver should authenticate deliveries before processing untrusted content. Verify signatures according to the provider’s documented protocol, enforce freshness where signed timestamps are supported, and use appropriate duplicate-delivery and idempotency controls. A valid signature does not turn payload text into trusted instructions.</p>
+<h2 id="mcp-instead-of-broad-credentials">MCP instead of broad credentials</h2>
+<p>I use scoped interfaces to separate a model’s tool access from backend credentials. The server can validate requests and limit returned fields, while effective backend permissions define the authority available to it.</p>
+<p>Read-only annotations are helpful metadata, not proof of enforcement. I review the tool implementation, authentication and actual backend grants. The design should fail safely when a required security condition is not met.</p>
+<h2 id="deep-dive">Deep dive</h2>
+<h3 id="security-model">Security model</h3>
+<p>I separate retrieval from privileged actions and use defense in depth: narrow tool contracts, least-privilege credentials, authenticated transport, response filtering and explicit authorization for changes. These principles are documented in my independent engineering case studies. They do not establish that every configuration or client is currently verified.</p>
+<h3 id="check-your-own-setup">Check your own setup</h3>
+<p>Run these checks only on systems and repositories you own or are authorized to inspect. Command output can reveal internal service names or configuration details, so review it before sharing.</p>
+<p><strong>Inspect listeners.</strong> On macOS:</p>
+<pre><code class="language-sh">lsof -nP -iTCP -sTCP:LISTEN
+</code></pre>
+<p>Record each relevant process, its bind address, and who should reach it. A loopback listener accepts local connections; a listener on a network interface can be reachable beyond the machine. Check firewall, proxy, and private-network policy too. A listener list alone cannot establish the full route or authorization policy.</p>
+<p><strong>Find webhook verification code.</strong> Set <code>WEBHOOK_SOURCE</code> to the source directory you are authorized to review, then search without modifying files:</p>
+<pre><code class="language-sh">rg -n -i 'signature|hmac|timingSafeEqual|compare_digest|timestamp|replay' "$WEBHOOK_SOURCE"
+</code></pre>
+<p>Follow each match from request receipt through verification and dispatch. Confirm that the verifier receives the original body and rejects a missing or invalid signature before processing. Search results are navigation, not proof of a working control. Inspect tests for modified bodies, stale signed timestamps where supported, duplicate deliveries, and missing signatures.</p>
+<p><strong>List registered MCP servers.</strong> In a Codex installation:</p>
+<pre><code class="language-sh">codex mcp list
+</code></pre>
+<p>Use the equivalent server list in your own client for other installations. The list can show server names, enablement, and launch details; it does not establish the backend credential’s effective privileges. Review each server’s available tools in the client, then check the server’s authorization policy and the credential’s actual scopes with the service owner. Avoid copying credentials or connection details into a report.</p>
+<h3 id="webhooks-done-right">Webhooks done right</h3>
+<p>I start with the sender’s documented signing scheme. For GitHub, I calculate HMAC-SHA-256 over the unmodified request body using the configured secret, compare it with the signature header using a constant-time comparison, and reject failures before processing. GitHub documents the exact header and verification sequence in its <a href="https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries">signature guide</a>.</p>
+<p>Next I check freshness and duplicates using the sender’s actual protocol. Stripe includes a signed timestamp and recommends checking its age; its <a href="https://docs.stripe.com/events/manage-webhook-endpoints">event guidance</a> explains signature verification and replay protection. GitHub’s documented body signature does not include a signed timestamp, so I do not invent one. I track delivery IDs for operational deduplication and recognize that an unsigned delivery header alone is not a cryptographic replay guarantee. I make handlers idempotent and follow each sender’s retry rules.</p>
+<p>I allowlist the event types and actions the receiver needs, validate the resulting fields, and reject unexpected requests. Network allowlists can add a layer where the sender publishes maintained ranges; they do not replace signature verification. I keep the secret outside source control and use HTTPS.</p>
+<p>After validation, I queue the work and return promptly. Payload content stays untrusted even when the sender’s signature is valid: an issue title can still contain instructions from another person. I do not pass that text to an agent as an instruction or let it authorize an action. <a href="https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks">GitHub’s webhook practices</a> and <a href="https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html">OWASP’s REST guidance</a> provide useful checks for event handling and access control.</p>
+<h3 id="mcp-vs-direct-db-credentials">MCP vs direct DB credentials</h3>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Direct database credentials</th>
+<th>Scoped MCP service</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Credential</td>
+<td>A client receives a database credential.</td>
+<td>The service holds the backend credential.</td>
+</tr>
+<tr>
+<td>Allowed operations</td>
+<td>The database account’s grants determine available queries and writes.</td>
+<td>Named tools expose selected operations; backend grants still set the hard limit.</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Queries may return any data allowed by the account.</td>
+<td>Tool implementation can validate inputs and allowlist returned fields.</td>
+</tr>
+<tr>
+<td>Review</td>
+<td>Review database grants, client behavior, and query access.</td>
+<td>Review tool code, descriptions, authentication, network exposure, and backend grants.</td>
+</tr>
+</tbody>
+</table>
+<p>I prefer narrow tools for infrastructure questions because the model can request a specific view without receiving a broad credential. The boundary depends on the implementation: a malicious MCP server can mislabel a tool or return instructions in its output. The <a href="https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices">MCP security guidance</a> covers scope minimization and other server risks. I prefer enforcing read-only access at the backend and reviewing tools before connecting them.</p>
+<h3 id="sources">Sources</h3>
+<ul>
+<li><a href="https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries">GitHub signature validation</a></li>
+<li><a href="https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks">GitHub webhook practices</a></li>
+<li><a href="https://docs.stripe.com/events/manage-webhook-endpoints">Stripe event guidance</a></li>
+<li><a href="https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices">MCP security guidance</a></li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html">OWASP REST security</a></li>
+</ul>
+</div><p class="post-back"><a href="/oluwainfinite-publish/posts/">Back to posts</a></p></article></main></div><footer class="site-footer"><div class="site-footer__inner"><span>&copy; 2026 Oluwakayode Akinrinade</span><a href="https://github.com/oluwaka1-bit" rel="me noopener">GitHub</a></div></footer></body></html>

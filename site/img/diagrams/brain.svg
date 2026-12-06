@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 390" role="img" aria-labelledby="title desc">
+<title id="title">BRAIN</title>
+<desc id="desc">Shared memory for AI agents. Shared context supports continuity across sessions.</desc>
+<rect width="800" height="390" rx="16" fill="#101815"/>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+<text x="32" y="55" fill="#70E0A5" font-size="24" font-weight="700">BRAIN</text>
+<text x="32" y="82" fill="#E8F3EC" font-size="15">Shared memory for AI agents</text>
+<path d="M372 161 H403 M394 155 L403 161 L394 167" fill="none" stroke="#70E0A5" stroke-width="2"/>
+<path d="M582 206 V222 H202 V229 M196 220 L202 229 L208 220" fill="none" stroke="#70E0A5" stroke-width="2"/>
+<path d="M372 283 H403 M394 277 L403 283 L394 289" fill="none" stroke="#70E0A5" stroke-width="2"/>
+<rect x="32" y="116" width="340" height="90" rx="8" fill="#18251E" stroke="#70E0A5" stroke-width="1.5"/>
+<text x="48" y="144" fill="#70E0A5" font-size="12">01</text>
+<text x="80" y="145" fill="#E8F3EC" font-size="16" font-weight="700">AI AGENTS</text>
+<text x="80" y="174" fill="#E8F3EC" font-size="14">Claude Code + Codex</text>
+<rect x="412" y="116" width="340" height="90" rx="8" fill="#18251E" stroke="#70E0A5" stroke-width="1.5"/>
+<text x="428" y="144" fill="#70E0A5" font-size="12">02</text>
+<text x="460" y="145" fill="#E8F3EC" font-size="16" font-weight="700">MCP MEMORY</text>
+<text x="460" y="174" fill="#E8F3EC" font-size="14">Shared retrieval</text>
+<text x="460" y="195" fill="#E8F3EC" font-size="13">FTS5/BM25 + vectors -&gt; RRF</text>
+<rect x="32" y="238" width="340" height="90" rx="8" fill="#18251E" stroke="#70E0A5" stroke-width="1.5"/>
+<text x="48" y="266" fill="#70E0A5" font-size="12">03</text>
+<text x="80" y="267" fill="#E8F3EC" font-size="16" font-weight="700">MARKDOWN VAULT</text>
+<text x="80" y="296" fill="#E8F3EC" font-size="14">Linked project notes</text>
+<rect x="412" y="238" width="340" height="90" rx="8" fill="#18251E" stroke="#70E0A5" stroke-width="1.5"/>
+<text x="428" y="266" fill="#70E0A5" font-size="12">04</text>
+<text x="460" y="267" fill="#E8F3EC" font-size="16" font-weight="700">HUMAN REVIEW</text>
+<text x="460" y="296" fill="#E8F3EC" font-size="14">Browse and file</text>
+<text x="32" y="365" fill="#E8F3EC" font-size="13">Shared context supports continuity across sessions.</text>
+</g></svg>
