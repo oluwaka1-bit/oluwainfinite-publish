@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="540" viewBox="0 0 340 540" role="img" aria-labelledby="title desc">
+<title id="title">Measure the defensive loop</title>
+<desc id="desc">Observe: Record event arrival; Validate: Confirm risk and owner; Contain: Apply bounded response; Verify recovery: Compare with baseline. Feed results back into the baseline.</desc>
+<rect width="340" height="540" rx="12" fill="#101812" stroke="#587360"/>
+<text x="16" y="29" fill="#51ef76" font-family="monospace" font-size="15" font-weight="bold">Measure the defensive loop</text>
+<rect x="32" y="52" width="284" height="72" rx="7" fill="#19251c" stroke="#749080"/>
+<text x="44" y="79" font-family="monospace" font-size="16" fill="#e0eee4" font-weight="bold">Observe</text>
+<text x="44" y="103" font-family="monospace" font-size="12.5" fill="#c0d0c3">Record event arrival</text>
+<rect x="32" y="158" width="284" height="72" rx="7" fill="#19251c" stroke="#749080"/>
+<text x="44" y="185" font-family="monospace" font-size="16" fill="#e0eee4" font-weight="bold">Validate</text>
+<text x="44" y="209" font-family="monospace" font-size="12.5" fill="#c0d0c3">Confirm risk and owner</text>
+<rect x="32" y="264" width="284" height="72" rx="7" fill="#19251c" stroke="#749080"/>
+<text x="44" y="291" font-family="monospace" font-size="16" fill="#e0eee4" font-weight="bold">Contain</text>
+<text x="44" y="315" font-family="monospace" font-size="12.5" fill="#c0d0c3">Apply bounded response</text>
+<rect x="32" y="370" width="284" height="72" rx="7" fill="#19251c" stroke="#749080"/>
+<text x="44" y="397" font-family="monospace" font-size="16" fill="#e0eee4" font-weight="bold">Verify recovery</text>
+<text x="44" y="421" font-family="monospace" font-size="12.5" fill="#c0d0c3">Compare with baseline</text>
+<path d="M170 124 V154" fill="none" stroke="#51ef76" stroke-width="2.5"/>
+<path d="M164 147 L170 154 L176 147" fill="none" stroke="#51ef76" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M170 230 V260" fill="none" stroke="#51ef76" stroke-width="2.5"/>
+<path d="M164 253 L170 260 L176 253" fill="none" stroke="#51ef76" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M170 336 V366" fill="none" stroke="#51ef76" stroke-width="2.5"/>
+<path d="M164 359 L170 366 L176 359" fill="none" stroke="#51ef76" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M170 442 V460 H12 V88 H28" fill="none" stroke="#51ef76" stroke-width="2.5"/>
+<path d="M21 82 L28 88 L21 94" fill="none" stroke="#51ef76" stroke-width="2.5" stroke-linecap="round"/>
+<text x="16" y="494" font-family="monospace" font-size="12" fill="#b9d0bd">Feed results back into the baseline.</text>
+<text x="16" y="518" font-family="monospace" font-size="10" fill="#94ab99">Conceptual illustration / not live topology</text>
+</svg>

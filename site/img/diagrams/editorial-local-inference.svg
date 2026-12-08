@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="540" viewBox="0 0 340 540" role="img" aria-labelledby="title desc">
+<title id="title">Separate inference and authority</title>
+<desc id="desc">Agent runtime: Requests inference; Policy router: Checks data and permissions; Local model: Default when policy requires; Remote model: Only if explicitly allowed. Tools and data access stay separate.</desc>
+<rect width="340" height="540" rx="12" fill="#101812" stroke="#587360"/>
+<text x="16" y="29" fill="#51ef76" font-family="monospace" font-size="15" font-weight="bold">Separate inference and authority</text>
+<rect x="24" y="52" width="292" height="72" rx="7" fill="#19251c" stroke="#749080"/>
+<text x="36" y="79" font-family="monospace" font-size="16" fill="#e0eee4" font-weight="bold">Agent runtime</text>
+<text x="36" y="103" font-family="monospace" font-size="12.5" fill="#c0d0c3">Requests inference</text>
+<rect x="24" y="158" width="292" height="72" rx="7" fill="#19251c" stroke="#749080"/>
+<text x="36" y="185" font-family="monospace" font-size="16" fill="#e0eee4" font-weight="bold">Policy router</text>
+<text x="36" y="209" font-family="monospace" font-size="12.5" fill="#c0d0c3">Checks data and permissions</text>
+<rect x="60" y="264" width="256" height="72" rx="7" fill="#19251c" stroke="#749080"/>
+<text x="72" y="291" font-family="monospace" font-size="16" fill="#e0eee4" font-weight="bold">Local model</text>
+<text x="72" y="315" font-family="monospace" font-size="12.5" fill="#c0d0c3">Default when policy requires</text>
+<rect x="60" y="370" width="256" height="72" rx="7" fill="#19251c" stroke="#749080"/>
+<text x="72" y="397" font-family="monospace" font-size="16" fill="#e0eee4" font-weight="bold">Remote model</text>
+<text x="72" y="421" font-family="monospace" font-size="12.5" fill="#c0d0c3">Only if explicitly allowed</text>
+<path d="M170 124 V154" fill="none" stroke="#51ef76" stroke-width="2.5"/>
+<path d="M164 147 L170 154 L176 147" fill="none" stroke="#51ef76" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M170 230 V247 H42 V300 H56" fill="none" stroke="#51ef76" stroke-width="2.5"/>
+<path d="M49 294 L56 300 L49 306" fill="none" stroke="#51ef76" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M42 300 V406 H56" fill="none" stroke="#51ef76" stroke-width="2.5"/>
+<path d="M49 400 L56 406 L49 412" fill="none" stroke="#51ef76" stroke-width="2.5" stroke-linecap="round"/>
+<text x="16" y="494" font-family="monospace" font-size="12" fill="#b9d0bd">Tools and data access stay separate.</text>
+<text x="16" y="518" font-family="monospace" font-size="10" fill="#94ab99">Conceptual illustration / not live topology</text>
+</svg>
