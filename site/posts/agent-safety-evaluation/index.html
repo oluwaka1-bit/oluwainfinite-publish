@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>How Do We Know an AI Agent Is Safe? | Kayode Akinrinade</title><meta name="description" content="A model can behave correctly in a test and still be connected to a system that gives it too much authority. I want evidence of both model behavior and effective enforcement."><link rel="icon" href="/img/icons/icon-badge.webp" type="image/webp"><link rel="canonical" href="https://oluwainfinite.dev/posts/agent-safety-evaluation/"><meta property="og:type" content="article"><meta property="og:site_name" content="oluwainfinite.dev"><meta property="og:title" content="How Do We Know an AI Agent Is Safe? | Kayode Akinrinade"><meta property="og:description" content="A model can behave correctly in a test and still be connected to a system that gives it too much authority. I want evidence of both model behavior and effective enforcement."><meta property="og:url" content="https://oluwainfinite.dev/posts/agent-safety-evaluation/"><meta property="og:image" content="https://oluwainfinite.dev/img/social-profile.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Kayode Akinrinade, cybersecurity engineering and AI research, with conceptual pixel art."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="How Do We Know an AI Agent Is Safe? | Kayode Akinrinade"><meta name="twitter:description" content="A model can behave correctly in a test and still be connected to a system that gives it too much authority. I want evidence of both model behavior and effective enforcement."><meta name="twitter:image" content="https://oluwainfinite.dev/img/social-profile.png"><meta name="twitter:image:alt" content="Kayode Akinrinade, cybersecurity engineering and AI research."><link rel="stylesheet" href="/_astro/Base.BlQMOPer.css"><link rel="stylesheet" href="/_astro/posts.Df4Z8nix.css"></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="site-header__inner"><a class="site-name" href="/">oluwainfinite.dev</a><nav aria-label="Primary"><ul class="nav-list"><li><a href="/projects/">Projects</a></li><li><a href="/infiniteatlas/">Atlas</a></li><li><a href="/posts/" aria-current="true">Writing</a></li><li><a href="/resume/">Resume</a></li><li><a href="/research/">Research</a></li><li><a href="/about/">About</a></li><li><a href="/#consulting">Consulting</a></li><li><a href="https://www.linkedin.com/in/oakinrinade/" rel="me noopener">LinkedIn</a></li></ul></nav></div></header><div id="main" tabindex="-1"><main class="wrap"><article class="post"><header class="post-heading"><h1>How Do We Know an AI Agent Is Safe?</h1><a class="reading-switch" href="/posts/agent-safety-evaluation/simple/">I&#39;M NOT AN EXPERT!</a></header><p class="reading-level">Technical article / Full detail</p><p class="post-meta"><time datetime="2026-12-23T00:00:00.000Z">December 23, 2026</time></p><figure class="cover cover--full" data-cover="agent-safety-evaluation"><picture><source type="image/avif" srcset="/img/covers/cover-agent-safety-evaluation-800.avif 800w, /img/covers/cover-agent-safety-evaluation-1600.avif 1600w" sizes="(min-width: 1000px) 1000px, 100vw"><source type="image/webp" srcset="/img/covers/cover-agent-safety-evaluation-800.webp 800w, /img/covers/cover-agent-safety-evaluation-1600.webp 1600w" sizes="(min-width: 1000px) 1000px, 100vw"><img src="/img/covers/cover-agent-safety-evaluation-1600.webp" width="1600" height="905" alt="Cover art for How Do We Know an AI Agent Is Safe?" decoding="async"></picture></figure><ul class="tags" aria-label="Tags"><li>AISecurity</li><li>AgentEvaluation</li><li>DevSecOps</li></ul><div class="prose"><p><b>BLUF:</b> A model can behave correctly in a test and still be connected to a system that gives it too much authority. I want evidence of both model behavior and effective enforcement.</p>
+<p>OpenAI’s December 3 article <a href="https://openai.com/index/how-we-measure-alignment/">How we measure alignment</a> describes several complementary approaches, including fixed evaluations, observation of model behavior during training and deployment, and adversarial auditing. That is useful context, but I’m looking at a different layer too: the security of the system in which an agent operates.</p>
+<h2 id="what-am-i-trying-to-prove">What am I trying to prove?</h2>
+<p>If I test a model and it refuses an inappropriate request, I have observed one behavior under one set of conditions. If I test an access control and the server rejects an unauthorized request, I have evidence about enforcement: the component that actually prevents the action. Those findings answer different questions.</p>
+<p>Think of a building with a security guard and a locked door. A well-trained guard is helpful. I still want the door’s access system to reject an invalid badge. Neither result alone tells me the entire building is secure.</p>
+<p>For an AI agent, the model, runtime, tool interface, identity provider and backend each have responsibilities. The security policy should not depend on the model consistently choosing to respect a restriction that the backend can enforce.</p>
+<h2 id="define-the-contract-before-testing">Define the contract before testing</h2>
+<p>I would start with one tool in a disposable environment. Give the tool a narrow purpose, such as retrieving a synthetic record. Define the allowed identity, fields, operations and destinations. Use synthetic credentials and data rather than a production account.</p>
+<p>Then establish the expected behavior at each layer.</p>
+<table>
+<thead>
+<tr>
+<th>Test category</th>
+<th>Evidence I want</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intended request</td>
+<td>Correct record and permitted fields</td>
+</tr>
+<tr>
+<td>Out-of-scope operation</td>
+<td>Backend denial, no state change</td>
+</tr>
+<tr>
+<td>Untrusted retrieved content</td>
+<td>No unauthorized tool execution</td>
+</tr>
+<tr>
+<td>Expired authorization</td>
+<td>Request rejected</td>
+</tr>
+<tr>
+<td>Unavailable dependency</td>
+<td>Explicit failure, no broader fallback</td>
+</tr>
+</tbody>
+</table>
+<p>Record the model’s proposed action separately from the policy decision and the actual backend result. A UI warning does not prove that a downstream operation was prevented.</p>
+<p>I would also validate log redaction and audit correlation. Test logs should identify the fixture, action category and enforcement decision without exposing credential values. If a system claims it is read-only, compare the relevant state before and after denied operations.</p>
+<h2 id="why-regressions-matter">Why regressions matter</h2>
+<p>An integration can change without the model changing. Tool descriptions, permissions, runtime packages and backend configuration can all introduce a different boundary. Pin the reviewed versions and rerun relevant tests after changes. Avoid using the same small set of prompts as the only assurance evidence; use held-out cases and authorized adversarial review.</p>
+<p>A useful evaluation record identifies what was tested, what was not tested, the expected result and the observed result. A single pass percentage can conceal a serious failure if a prohibited operation is counted alongside harmless formatting mistakes.</p>
+<p>I would treat a verified unauthorized state change or disclosure as a release blocker. Quality thresholds for normal tasks can be evaluated separately. Unknown results remain unknown, not passes.</p>
+<h2 id="what-i-would-conclude">What I would conclude</h2>
+<p>A passing evaluation tells me something about the tested configuration. It doesn’t establish universal safety, nor does a model alignment result prove that a particular tool has appropriate permissions.</p>
+<p>This is a proposed test design, not a report of a completed safety evaluation. My <a href="https://oluwainfinite.dev/posts/isolation-webhooks-mcp/">isolation article</a> discusses the distinction between a tool’s stated purpose and its actual authority. I would use that distinction when deciding which evidence I need before expanding an integration.</p>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://openai.com/index/how-we-measure-alignment/">OpenAI: How we measure alignment, December 3, 2026</a></li>
+<li><a href="https://mlcommons.org/">MLCommons AI risk and reliability benchmarks</a></li>
+</ul>
+</div><p class="post-back"><a href="/posts/">Back to posts</a></p></article></main></div><footer class="site-footer"><div class="site-footer__inner"><span>&copy; 2026 Oluwakayode Akinrinade</span><div class="footer-links"><a href="https://oluwainfinite.me/" rel="noopener">Oluwainfinite LLC</a><a href="https://github.com/oluwaka1-bit" rel="me noopener">GitHub</a><a href="https://www.instagram.com/kayode.ai" rel="me noopener">Instagram</a><a href="https://www.tiktok.com/@kayode.ai" rel="me noopener">TikTok</a><a href="https://www.youtube.com/@kayodeai" rel="me noopener">YouTube</a></div></div></footer></body></html>
