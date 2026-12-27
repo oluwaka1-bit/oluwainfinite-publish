@@ -1,7 +1,7 @@
 /* oluwainfinite.dev v2 effects (PLAN-V2 J1-J6). The site's only script: self-hosted, loaded as an SRI-pinned
    module under CSP script-src 'self'. No network, no storage, no dependencies. It writes only classes, ARIA
    state and CSS custom properties; every page already works without it (see the CSS bases in the stylesheets).
-   Reduced motion: J1/J2/J3/J5 do nothing; J4 and J6 still work, without animation. */
+   Reduced motion: J1/J2/J3/J5 do nothing; J4 and J6 still work, without animation; J7 never autoplays (buttons only). */
 const root = document.documentElement;
 root.classList.add('js');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -139,6 +139,99 @@ if (index) {
   const pre = chips.find((c) => c.dataset.filter !== 'all' && c.getAttribute('href') === location.hash);
   if (pre) active.add(pre.dataset.filter);
   apply();
+}
+
+/* [J7] Rotators and one shared beat. [data-rot] holds .rot__stage > .rot__item slides (the first carries .is-current in
+   the HTML, so without this script slide 1 simply shows). The script adds < > buttons, indicator dots and a Pause
+   button, marks hidden slides inert, and advances every rotator on the SAME beat so the page moves together. A rotator
+   skips a beat while hovered, focused, paused, offscreen or in a hidden tab. On /posts/ the same beat steps every
+   topic row by one card (default view only). Reduced motion: no autoplay and no Pause button; the buttons still work. */
+const BEAT = 6000;
+const rotators = $$('[data-rot]').map((el) => {
+  const items = $$(':scope > .rot__stage > .rot__item', el);
+  if (items.length < 2) return null;
+  const stage = el.querySelector('.rot__stage');
+  const r = { el, items, i: Math.max(0, items.findIndex((x) => x.classList.contains('is-current'))), seen: true, held: false, paused: false };
+  const make = (tag, cls, text, label) => {
+    const n = document.createElement(tag);
+    n.className = cls;
+    if (text) n.textContent = text;
+    if (label) n.setAttribute('aria-label', label);
+    if (tag === 'button') n.type = 'button';
+    return n;
+  };
+  const ctl = make('div', 'rot__ctl');
+  const prev = make('button', 'rot__btn', '<', 'Previous');
+  const next = make('button', 'rot__btn', '>', 'Next');
+  const dots = make('span', 'rot__dots');
+  dots.setAttribute('aria-hidden', 'true');
+  r.dots = items.map(() => dots.appendChild(make('span', 'rot__dot')));
+  ctl.append(prev, dots, next);
+  r.go = (n) => {
+    r.i = (n + items.length) % items.length;
+    items.forEach((it, k) => {
+      it.classList.toggle('is-current', k === r.i);
+      it.inert = k !== r.i;
+      r.dots[k].classList.toggle('is-on', k === r.i);
+    });
+  };
+  const live = () => stage.setAttribute('aria-live', reduce || r.paused ? 'polite' : 'off');
+  el.setAttribute('role', 'region');
+  el.setAttribute('aria-roledescription', 'carousel');
+  if (el.dataset.label) el.setAttribute('aria-label', el.dataset.label);
+  items.forEach((it, k) => { it.setAttribute('role', 'group'); it.setAttribute('aria-roledescription', 'slide'); it.setAttribute('aria-label', (k + 1) + ' of ' + items.length); });
+  prev.addEventListener('click', () => { r.paused = true; live(); r.go(r.i - 1); });
+  next.addEventListener('click', () => { r.paused = true; live(); r.go(r.i + 1); });
+  if (!reduce) {
+    const pause = make('button', 'rot__btn', 'Pause');
+    pause.setAttribute('data-rot-pause', '');
+    pause.setAttribute('aria-pressed', 'false');
+    pause.addEventListener('click', () => {
+      r.paused = !r.paused;
+      pause.textContent = r.paused ? 'Play' : 'Pause';
+      pause.setAttribute('aria-pressed', String(r.paused));
+      live();
+    });
+    ctl.append(pause);
+  }
+  el.append(ctl);
+  el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') r.held = true; });
+  el.addEventListener('pointerleave', () => { r.held = false; });
+  el.addEventListener('focusin', () => { r.held = true; });
+  el.addEventListener('focusout', (e) => { if (!el.contains(e.relatedTarget)) r.held = false; });
+  new IntersectionObserver(([e]) => { r.seen = e.isIntersecting; }).observe(el);
+  live();
+  r.go(r.i);
+  return r;
+}).filter(Boolean);
+
+// Topic rows on /posts/: same beat, one card per step, wrap at the end; a touch, wheel or focus holds a row for 12s.
+const rows = index ? $$('.tag-section .post-list--grid', index).map((el) => {
+  const row = { el, seen: true, hover: false, until: 0 };
+  const hold = () => { row.until = Date.now() + 12000; };
+  el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') row.hover = true; });
+  el.addEventListener('pointerleave', () => { row.hover = false; });
+  for (const t of ['pointerdown', 'wheel', 'focusin']) el.addEventListener(t, hold, { passive: true });
+  new IntersectionObserver(([e]) => { row.seen = e.isIntersecting; }).observe(el);
+  return row;
+}) : [];
+
+if (!reduce && (rotators.length || rows.length)) {
+  setInterval(() => {
+    if (document.hidden) return;
+    for (const r of rotators) if (r.seen && !r.held && !r.paused) r.go(r.i + 1);
+    if (!index || index.classList.contains('is-filtering') || index.classList.contains('posts--list')) return;
+    for (const row of rows) {
+      const el = row.el;
+      if (!row.seen || row.hover || Date.now() < row.until || el.scrollWidth <= el.clientWidth + 2) continue;
+      // visible cards only: a magazine duplicate sits hidden (display: none) at the head of some rows
+      const [a, b] = [...el.children].filter((c) => c.offsetWidth > 0);
+      if (!a) continue;
+      const step = b ? b.offsetLeft - a.offsetLeft : a.offsetWidth;
+      const end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+      el.scrollTo({ left: end ? 0 : el.scrollLeft + step, behavior: 'smooth' });
+    }
+  }, BEAT);
 }
 
 /* [J5] Reading progress for the article itself (not the page) plus a "min left" pill from F1's build-time minutes. */
