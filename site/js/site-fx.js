@@ -87,12 +87,32 @@ if (index) {
   const search = index.querySelector('#post-search');
   const count = index.querySelector('.filter-count');
   const views = $$('[data-view]', index);
+  const sorts = $$('[data-sort]', index);
+  const lists = $$('.post-list--grid', index);
+  const rank = new Map(cards.map((c, i) => [c, i])); // server order (newest first) breaks every tie
+  const by = {
+    newest: (a, b) => b.dataset.date - a.dataset.date,
+    oldest: (a, b) => a.dataset.date - b.dataset.date,
+    title: (a, b) => a.dataset.title.localeCompare(b.dataset.title),
+  };
   const active = new Set();
   let query = '';
+  let order = 'newest';
   const morph = (fn) => (!reduce && document.startViewTransition ? document.startViewTransition(fn) : fn());
   $$('.post-card', index).forEach((c, i) => { c.style.viewTransitionName = 'pc' + i; });
   index.querySelector('.filter-tools').hidden = false;
   for (const c of chips) c.setAttribute('role', 'button');
+
+  // [J8] Sort: reorders the cards inside each topic row, then the topic panels by their top card. It only moves
+  // nodes, so it composes with apply(): hidden state is per card and survives a re-sort. Anything but "newest"
+  // drops the "Latest" magazine (CSS .is-resorted) and shows the duplicates so every post is still listed once.
+  const resort = () => {
+    const cmp = (a, b) => by[order](a, b) || rank.get(a) - rank.get(b);
+    for (const l of lists) l.append(...[...l.children].sort(cmp));
+    if (sections.length) sections[0].parentNode.append(...[...sections].sort((a, b) => cmp(a.querySelector('.post-card'), b.querySelector('.post-card'))));
+    index.classList.toggle('is-resorted', order !== 'newest');
+    for (const s of sorts) s.setAttribute('aria-pressed', String(s.dataset.sort === order));
+  };
 
   const apply = () => {
     const filtering = active.size > 0 || query !== '';
@@ -126,6 +146,13 @@ if (index) {
     if (e.key === ' ' && e.target.matches('.tag-index [data-filter]')) { e.preventDefault(); e.target.click(); }
   });
   search.addEventListener('input', () => { query = search.value.trim().toLowerCase(); apply(); });
+  for (const b of sorts) {
+    b.addEventListener('click', () => {
+      if (order === b.dataset.sort) return;
+      order = b.dataset.sort;
+      morph(() => { resort(); apply(); });
+    });
+  }
   for (const b of views) {
     b.addEventListener('click', () => {
       if (b.getAttribute('aria-pressed') === 'true') return;
